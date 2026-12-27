@@ -227,12 +227,12 @@
 
             function genAnimationBtn() {
                 let animBtn = "";
-                
+                let kind = "";
                 for (let i = 1; i < animations.length; i++) {
-                    let kind = "standing";
-                    if (animations[i].name.toLowerCase().includes("sit")) {
+                    kind = "standing";
+                    if (animations[i].name.toLowerCase().indexOf("sit") !== -1) {
                         kind = "sitting";
-                    } else if (animations[i].name.toLowerCase().includes("lying")) {
+                    } else if (animations[i].name.toLowerCase().indexOf("lying") !== -1) {
                         kind = "lying";
                     }
                     animBtn += "<button class='anibtn-" + kind + "' onclick='setAnmUrl(" + '"' + animations[i].file + '"' + ");'>" + animations[i].name + "</button> ";
