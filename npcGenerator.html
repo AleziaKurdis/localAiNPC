@@ -101,6 +101,60 @@
                 font-family: FiraSans-SemiBold;
                 font-size: 12px;
             }
+            
+            button.anibtn-standing {
+                font-family: FiraSans-Regular;
+                background-color: #555588;
+                font-size: 10px;
+                color: #eeeeee;
+                border-radius: 3px;
+                border: 0px solid #000000;
+                transition-duration: 0.1s;
+                padding: 3px 5px 3px 5px;
+                box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.5);
+                margin-top: 2px;
+            }
+
+            button.anibtn-standing:hover {
+                background-color: #444477;
+                color: #ffffff;
+            }
+            
+            button.anibtn-sitting {
+                font-family: FiraSans-Regular;
+                background-color: #55887b;
+                font-size: 10px;
+                color: #eeeeee;
+                border-radius: 3px;
+                border: 0px solid #000000;
+                transition-duration: 0.1s;
+                padding: 3px 5px 3px 5px;
+                box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.5);
+                margin-top: 2px;
+            }
+
+            button.anibtn-sitting:hover {
+                background-color: #447771;
+                color: #ffffff;
+            }
+            
+            button.anibtn-lying {
+                font-family: FiraSans-Regular;
+                background-color: #8a3d3d;
+                font-size: 10px;
+                color: #eeeeee;
+                border-radius: 3px;
+                border: 0px solid #000000;
+                transition-duration: 0.1s;
+                padding: 3px 5px 3px 5px;
+                box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.5);
+                margin-top: 2px;
+            }
+
+            button.anibtn-lying:hover {
+                background-color: #732424;
+                color: #ffffff;
+            }
         </style>
     </head>
     <body>
@@ -136,7 +190,9 @@
         NPC 3d Model Url:<br><input class="textbox" type="text" id="npcModelUrl" onInput="genNPC();"><br>
         <span class="instruction">(Any 3d model that will personify the character in world.)</span><br><br>
         NPC Animation Url:<br><input class="textbox" type="text" id="npcAnimationUrl" onInput="genNPC();"><br>
-        <span class="instruction">(Animation given to your 3d model.)</span><br><br>
+        <span class="instruction">(Animation given to your 3d model.)</span><br>
+        <div id="animationsBtns"></div>
+        <br><br>
         Interaction Radius<span class="red">*</span>: <input type="number" id="radius" value="2" min="1" step="1" size="5" onInput="genNPC();"> meters.<br>
         <span class="instruction">(Range from the NPC where the resident chat window will raise.)</span><br><br>
         <hr>
@@ -151,6 +207,44 @@
         </div>
         <script>
             //UI functions here
+            let animations = [
+                {"name": "Standing Female 1", "file": "aNstandF1.fbx"},
+                {"name": "Standing Unisex 1", "file": "aNstandU1.fbx"},
+                {"name": "Standing Unisex 2", "file": "aNstandU2.fbx"},
+                {"name": "Sit Standard Seat", "file": "sittingIdle.fbx"},
+                {"name": "Sit Female 1", "file": "aNsitF4.fbx"},
+                {"name": "Sit Female 2", "file": "aNsitF5.fbx"},
+                {"name": "Sit Female 3", "file": "aNsitF6.fbx"},
+                {"name": "Sit Female 4", "file": "aNsitF7.fbx"},
+                {"name": "Sit Unisex 1", "file": "aNsitU4.fbx"},
+                {"name": "Sit Unisex 2", "file": "aNsitU5.fbx"},
+                {"name": "Sit Unisex 3", "file": "aNsitU6.fbx"},
+                {"name": "Sit Unisex 4", "file": "aNsitU7.fbx"},
+                {"name": "Sit Unisex 5", "file": "aNsitU8.fbx"},
+                {"name": "Lying Female 1", "file": "aNlieF1.fbx"},
+                {"name": "Lying Unisex 1", "file": "aNlieU1.fbx"}
+            ];
+
+            function genAnimationBtn() {
+                let animBtn = "";
+                
+                for (let i = 1; i < animations.length; i++) {
+                    let kind = "standing";
+                    if (animations[i].name.toLowerCase().includes("sit")) {
+                        kind = "sitting";
+                    } else if (animations[i].name.toLowerCase().includes("lying")) {
+                        kind = "lying";
+                    }
+                    animBtn += "<button class='anibtn-" + kind + "' onclick='setAnmUrl(" + '"' + animations[i].file + '"' + ");'>" + animations[i].name + "</button> ";
+                }
+            
+                document.getElementById("animationsBtns").innerHTML = animBtn;
+            }
+            
+            function setAnmUrl(file) {
+                document.getElementById("npcAnimationUrl").value = ROOTPATH + "/animations/" + file;
+            }
+            
             let temperatures = [
                 {"temperature": 0.1, "description": "0.1 - DISCIPLINED: Very stable, strict, predictable."},
                 {"temperature": 0.2, "description": "0.2 - DISCIPLINED: Focused, controlled, reliable."},
@@ -359,6 +453,7 @@
             }
             
             document.getElementById("temper").innerHTML = getTemperDescription(0.7);
+            genAnimationBtn();
             genNPC();
         </script>
     </body>
